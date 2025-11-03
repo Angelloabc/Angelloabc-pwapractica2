@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrusel de Imágenes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos para el carrusel */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .carrusel {
+      position: relative;
+      width: 600px;
+      max-width: 90%;
+      overflow: hidden;
+      border: 3px solid #004aad;
+      border-radius: 10px;
+      background-color: white;
+    }
+
+    .imagenes {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .imagenes img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .boton {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 74, 173, 0.7);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carrusel">
+    <div class="imagenes">
+      <img src="lol.avif" alt="lol">
+      <img src="editar{.jpeg" alt="editar">
+      <img src="Programacion.jpeg" alt="programacion">
+      <img src="kratos.jpg" alt="kratos">
+    </div>
+    <button class="boton prev">&#10094;</button>
+    <button class="boton next">&#10095;</button>
+  </div>
+<div class="indicadores">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+
+  <script>
+    // JavaScript para controlar el carrusel
+    const imagenes = document.querySelector('.imagenes');
+    const imgs = document.querySelectorAll('.imagenes img');
+    const prev = document.querySelector('.prev');
+    const next = document.querySelector('.next');
+
+    let indice = 0;
+
+    function mostrarImagen() {
+      imagenes.style.transform = `translateX(-${indice * 100}%)`;
+    }
+
+    next.addEventListener('click', () => {
+      indice++;
+      if (indice >= imgs.length) {
+        indice = 0;
+      }
+      mostrarImagen();
+    });
+
+    prev.addEventListener('click', () => {
+      indice--;
+      if (indice < 0) {
+        indice = imgs.length - 1;
+      }
+      mostrarImagen();
+    });
+  </script>
+
+</body>
+</html>
